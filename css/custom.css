@@ -66,6 +66,66 @@ header {
   color: var(--text-color);
 }
 
+/* homepage intro with portrait tucked in */
+.intro {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.portrait {
+  width: 250px;
+  height: auto;
+  mix-blend-mode: multiply;
+  flex-shrink: 0;
+  margin-left: 0
+}
+
+.intro-text h1 {
+  margin-block-start: 0; /* aligns the top of the heading with the top of the portrait */
+}
+
+/* stack cleanly on smaller screens where there isn't enough left margin */
+@media (max-width: 1100px) {
+  .intro {
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .portrait {
+    width: 180px;
+    margin-left: 0;
+  }
+
+  .intro-text {
+    width: 100%;
+  }
+}
+
+/* In order to correct the distance of text from top and bottom borders, had to define a separate class (home) in body element of homepage and redo the margin spacing*/
+.home header {
+  margin-block-end: 1rem;
+}
+
+.home main.intro {
+  margin-block: 0;
+}
+
+.home .intro-text h1 {
+  margin-block-start: 0;
+}
+
+.home .intro-text p:last-child {
+  margin-block-end: 0;
+}
+
+.home footer {
+  margin-block-start: 2.25rem;
+}
+
+
+
 /* params for heading 1 */
 h1 {
   /* border-block-start: 1px solid var(--heading-color); */
