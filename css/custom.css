@@ -86,7 +86,7 @@ header {
 }
 
 /* stack cleanly on smaller screens where there isn't enough left margin */
-/* @media (max-width: 1100px) {
+@media (max-width: 1100px) {
   .intro {
     flex-direction: column;
     align-items: center;
@@ -101,7 +101,7 @@ header {
   .intro-text {
     width: 100%;
   }
-} */
+}
 
 /* In order to correct the distance of text from top and bottom borders, had to define a separate class (home) in body element of homepage and redo the margin spacing*/
 .home header {
