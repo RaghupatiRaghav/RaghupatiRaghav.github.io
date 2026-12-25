@@ -28,6 +28,21 @@ main {
   margin-block-end: 1rem;
 }
 
+/*defines code param for giving out email as text that can be copied*/
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background-color: #f4f4f4;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
+
+/* adds hover behaviour only for the mail link on contact me page */
+main a[href^="mailto:"]:hover {
+  color: var(--muted-text-color);
+  text-decoration: none;
+}
+
 /* params for img element */
 img {
   max-width: 100%;
@@ -122,15 +137,6 @@ header {
 
 .home footer {
   margin-block-start: 1.75rem;
-}
-
-/*defines code param for giving out email as text that can be copied*/
-code {
-  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-  font-size: 0.85em;
-  background-color: #f4f4f4;
-  padding: 0.1em 0.35em;
-  border-radius: 3px;
 }
 
 
