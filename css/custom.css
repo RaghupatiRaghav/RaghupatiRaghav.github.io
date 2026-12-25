@@ -35,6 +35,7 @@ code {
   background-color: #f4f4f4;
   padding: 0.1em 0.35em;
   border-radius: 3px;
+  user-select: all;
 }
 
 /* adds hover behaviour only for the mail link on contact me page */
