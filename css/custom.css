@@ -124,6 +124,14 @@ header {
   margin-block-start: 1.75rem;
 }
 
+/*defines code param for giving out email as text that can be copied*/
+code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.85em;
+  background-color: #f4f4f4;
+  padding: 0.1em 0.35em;
+  border-radius: 3px;
+}
 
 
 /* params for heading 1 */
