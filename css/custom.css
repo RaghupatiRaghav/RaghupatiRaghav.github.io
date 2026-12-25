@@ -105,7 +105,7 @@ header {
 
 /* In order to correct the distance of text from top and bottom borders, had to define a separate class (home) in body element of homepage and redo the margin spacing*/
 .home header {
-  margin-block-end: 1rem;
+  margin-block-end: 1.25rem;
 }
 
 .home main.intro {
