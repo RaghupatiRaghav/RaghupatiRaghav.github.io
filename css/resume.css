@@ -11,7 +11,7 @@
 
 /* Summary, and the space before the first section */
 .resume .summary { margin-block: 0; }
-.resume .summary + section h2:first-child { margin-block-start: 2.5rem; }
+.resume .summary + section h2:first-child { margin-block-start: 2.25rem; }
 
 /* PDF download button */
 .download {
@@ -37,19 +37,10 @@
 /* Defines params for h2 heading and company class within h2 */
 .resume h2 { font-weight: bold; margin-block: 1.75rem 0.5rem; }
 .resume h2.company { font-weight: normal; margin-block: 1rem 0.5rem; }
+.resume ul + .role { margin-block-start: 1rem; }
+.resume ul + h2.company { margin-block-start: 1.4rem; }
+.resume section + section h2:first-child { margin-block-start: 2.25rem; }
 .resume h2 + h2.company { margin-block-start: 0; }
-/* .company { position: relative; }
-.logo {
-  position: absolute;
-  right: calc(100% + 1rem);
-  top: 0;
-  width: 48px;
-  height: auto;
-  mix-blend-mode: multiply;
-}
-@media (max-width: 900px) { .logo { display: none;   top: 8px;
-  height: 60px;
-  object-fit: contain;} } */
 
 /* Defines params for adding margins for bullet point lists */
 .resume ul { margin-block: 0.5rem; padding-inline-start: 1.2rem; }
