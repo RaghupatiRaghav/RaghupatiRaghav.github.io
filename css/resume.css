@@ -1,0 +1,77 @@
+/* param for title row (h1) and the summary that follows */
+.title-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-block: 1.5rem 0.25rem; 
+}
+.title-row h1 { margin: 0; }
+
+/* Summary, and the space before the first section */
+.resume .summary { margin-block: 0; }
+.resume .summary + section h2:first-child { margin-block-start: 2.5rem; }
+
+/* PDF download button */
+.download {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+  width: 152px;
+  height: 29px;
+  font: 13px system-ui, sans-serif;
+  white-space: nowrap;
+  color: var(--heading-color);
+  background-color: #f4f4f4;
+  border-radius: 4px;
+  text-decoration: none;
+}
+.download:hover { background-color: #e8e8e8; }
+
+/* Nudges the button down to line up with the name */
+.title-row .download { position: relative; top: 10px; }
+
+/* Defines params for h2 heading and company class within h2 */
+.resume h2 { font-weight: bold; margin-block: 1.75rem 0.5rem; }
+.resume h2.company { font-weight: normal; margin-block: 1rem 0.5rem; }
+.resume h2 + h2.company { margin-block-start: 0; }
+/* .company { position: relative; }
+.logo {
+  position: absolute;
+  right: calc(100% + 1rem);
+  top: 0;
+  width: 48px;
+  height: auto;
+  mix-blend-mode: multiply;
+}
+@media (max-width: 900px) { .logo { display: none;   top: 8px;
+  height: 60px;
+  object-fit: contain;} } */
+
+/* Defines params for adding margins for bullet point lists */
+.resume ul { margin-block: 0.5rem; padding-inline-start: 1.2rem; }
+.resume li { margin-block-end: 0.25rem; }
+
+/* Ensures that the duration of the role is towards the right margin while the role itself is towards the left*/
+.role {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 1rem;
+  margin-block: 0.5rem 0;
+}
+
+/* Ensures that the time has the same format as the role and doesn't inherit properties from custom.css */
+.role time {
+  font-size: inherit;
+  color: inherit;
+}
+
+/* The underline appears only on hovering on the publication */
+.role a { text-decoration: none; }
+.role a:hover,
+.role a:focus-visible { text-decoration: underline; }
