@@ -41,6 +41,10 @@
 .resume ul + h2.company { margin-block-start: 1.4rem; }
 .resume section + section h2:first-child { margin-block-start: 2.25rem; }
 .resume h2 + h2.company { margin-block-start: 0; }
+/* The underline appears only on hovering over links (relevant for projects section) */
+.company a { text-decoration: none; }
+.company a:hover,
+.company a:focus-visible { text-decoration: underline; }
 
 /* Defines params for adding margins for bullet point lists */
 .resume ul { margin-block: 0.5rem; padding-inline-start: 1.2rem; }
@@ -66,3 +70,11 @@
 .role a { text-decoration: none; }
 .role a:hover,
 .role a:focus-visible { text-decoration: underline; }
+
+/* removes bullets and keeps only the indent from the bulleted lists */
+.resume ul { margin-block: 0.5rem; padding-inline-start: 1.2rem; }
+/* wherever two role paras occur together, the spacing is reduces from 0.5 rem to 0.25 rem */
+.resume .role + .role { margin-block-start: 0.25rem; }
+
+/* Adds uniform spacing for education section - distance b/w schools to be the same as distance b/w companies */
+.resume .role + h2.company { margin-block-start: 1.4rem; }
