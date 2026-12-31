@@ -208,8 +208,8 @@ a:focus-visible {
 
 /* the underline of clickable links goes away when a person hovers over it */
 a:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--text-color);
+  text-decoration: none;
+  color: var(--muted-text-color);
 }
 
 
@@ -299,7 +299,77 @@ time {
   font-size: 0.85rem;
 }
 
-/* these are declarations for defining charter font (as recommended by Matthew Butterick in his Practical Typography) */
+/* every tile has the same height, with or without a thumbnail */
+article {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 10.5rem;
+}
+
+.thumb {
+  width: 7rem;
+  height: 7rem;
+  flex-shrink: 0;
+  object-fit: cover; /* crops any photo to a square without stretching it */
+  border-radius: 4px;
+}
+
+.post-text {
+  flex: 1;
+  min-width: 0;
+}
+
+/* long titles and summaries are cut off with "…" after two lines */
+article h2,
+article .excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+}
+
+article h2 {
+  line-height: 1.25;
+}
+
+@media (max-width: 500px) {
+  article {
+    gap: 0.75rem;
+    padding-inline: 0.75rem;
+  }
+
+  .thumb {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  article h2 {
+    font-size: 1.1em;
+  }
+}
+
+/* room for descenders (y, p, g) inside the clamped text */
+article h2 {
+  line-height: 1.6;
+}
+
+article .excerpt {
+  line-height: 1.7;
+}
+
+/* slightly taller tile so two-line titles and summaries still fit */
+article {
+  height: 12rem;
+}
+
+.thumb {
+  object-fit: contain;
+  object-position: center; /* replaces "center top" if you added it */
+}
+
+/* these are declarations for defining charter font */
 @font-face {
 font-family: charter;
 font-style: normal;
