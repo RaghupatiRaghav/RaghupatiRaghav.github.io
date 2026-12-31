@@ -5,6 +5,7 @@ Setup:  pip install playwright pypdf && playwright install chromium
 Run:    python make_resume_pdf.py      (from the folder with resume.html)
 """
 import re
+from io import BytesIO
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -13,10 +14,7 @@ from pypdf import PdfReader
 SOURCE = Path("resume.html")
 OUTPUT = Path("Raghav_Kumar_Resume.pdf")
 
-# Contact links shown on the PDF
-EMAIL = "hello.raghavkumarmakkar@gmail.com"     # address only, without "mailto:"
-LINKEDIN = "linkedin.com/in/iraghavkumar"  # full https:// URL
-GITHUB = "github.com/RaghupatiRaghav"    # full https:// URL
+MIN_SCALE = 0.7  # below this the text is too small to read comfortably
 
 MARGIN_MM = 12
 MM = 96 / 25.4  # CSS pixels per mm
@@ -35,33 +33,35 @@ main { display: flow-root; }
 main p { max-width: none !important; }
 li { white-space: nowrap; }
 main h1 { font-size: 1.7em !important; }
-main h2 { font-size: 1.1em !important; margin-block: .7em .2em !important; }
-main h2.company { font-size: 1em !important; margin-block: .35em .1em !important; }
+main h2 { font-size: 1.1em !important; }
+main h2.company { font-size: 1em !important; }
 main ul, main .role { margin-block: .1em !important; }
 main li { margin: 0 !important; }
 .role time { white-space: nowrap; }
 #pdf-contact { font-size: .78em; white-space: nowrap; text-align: center; margin: .3em 0 .6em; }
-#pdf-contact a { color: #0645ad; }
+a, a:hover { color: #000 !important; text-decoration: none !important; }
+main h2, main h2.company { color: #000 !important; }
+main h2 { margin-block: .9em .25em !important; }
+main h2.company { margin-block: .7em .1em !important; }
+main h2 + h2.company { margin-block-start: .2em !important; }
+main ul + .role { margin-block-start: .55em !important; }
 """
 
 
-def find_link(pattern):
-    for page in [SOURCE, *sorted(SOURCE.parent.glob("*.html"))]:
-        match = re.search(pattern, page.read_text(encoding="utf-8", errors="ignore"))
-        if match:
-            return match.group(1)
-    return ""
-
-
 def contacts():
-    found = {
-        "Email": EMAIL or find_link(r'mailto:([^"\'?\s<>]+)'),
-        "LinkedIn": LINKEDIN or find_link(r'(https?://(?:www\.)?linkedin\.com/in/[^"\'\s<>]+)'),
-        "GitHub": GITHUB or find_link(r'(https?://(?:www\.)?github\.com/[^"\'\s<>]+)'),
+    html = SOURCE.read_text(encoding="utf-8")
+    footer = re.search(r"<footer.*?</footer>", html, re.S)
+    patterns = {
+        "Email": r'href="mailto:([^"?]+)',
+        "LinkedIn": r'href="(https?://(?:www\.)?linkedin\.com/[^"]+)',
+        "GitHub": r'href="(https?://(?:www\.)?github\.com/[^"]+)',
     }
-    missing = [name for name, value in found.items() if not value]
-    if missing:
-        raise SystemExit(f"Not found: {', '.join(missing)}. Fill them in at the top of the script.")
+    found = {}
+    for name, pattern in patterns.items():
+        match = re.search(pattern, footer.group(0) if footer else "")
+        if not match:
+            raise SystemExit(f"{name} link not found in the footer of {SOURCE}")
+        found[name] = match.group(1)
     return found
 
 
@@ -87,10 +87,21 @@ def main():
             const title = document.querySelector('.title-row') || document.querySelector('h1');
             title ? title.after(box) : document.body.prepend(box);
         }""", links)
+        # Education: "Degree, School    Date" on one line
+        page.evaluate("""() => document.querySelectorAll('section').forEach(section => {
+            const title = section.querySelector('h2');
+            if (!title || title.textContent.trim() !== 'Education') return;
+            section.querySelectorAll('h2.company').forEach(school => {
+                const role = school.nextElementSibling;
+                if (!role || !role.matches('.role')) return;
+                role.querySelector('span').append(', ' + school.textContent.trim());
+                school.remove();
+            });
+        })""")
         page.evaluate("document.fonts.ready")
 
-        # Make the column as wide as the longest bullet, then scale it to the page
-        fits = page.evaluate("""([width, height]) => {
+        # Make the column as wide as the longest bullet, then work out the print scale
+        scale = page.evaluate("""([width, height]) => {
             const main = document.querySelector('main') || document.body;
             const items = [...document.querySelectorAll('li')];
             const longest = Math.max(...items.map(li => {
@@ -100,11 +111,9 @@ def main():
             }));
             main.style.setProperty('width', Math.ceil(longest) + 1 + 'px', 'important');
             const box = main.getBoundingClientRect();
-            const zoom = Math.min(width / box.width, height / box.height) * 0.99;
-            main.style.zoom = zoom;
             main.style.setProperty('margin-left', 'auto', 'important');
             main.style.setProperty('margin-right', 'auto', 'important');
-            return zoom > 0.6;
+            return Math.min(width / box.width, height / box.height, 2) * 0.99;
         }""", [WIDTH, HEIGHT])
 
         # Stretch near-full one-liners to the right margin (short ones stay natural)
@@ -117,21 +126,18 @@ def main():
 
         # Print, and scale down slightly until it really is one page
         margin = f"{MARGIN_MM}mm"
-        for _ in range(15):
-            page.pdf(path=str(OUTPUT), format="A4", print_background=True,
-                     margin={"top": margin, "bottom": margin, "left": margin, "right": margin})
-            if len(PdfReader(OUTPUT).pages) == 1:
+        while True:
+            if scale < MIN_SCALE:
+                raise SystemExit("Too much content for one readable page. Trim resume.html.")
+            data = page.pdf(format="A4", print_background=True, scale=scale,
+                            margin={"top": margin, "bottom": margin, "left": margin, "right": margin})
+            if len(PdfReader(BytesIO(data)).pages) == 1:
                 break
-            page.evaluate("""() => {
-                const main = document.querySelector('main') || document.body;
-                main.style.zoom = (parseFloat(main.style.zoom) || 1) * 0.98;
-            }""")
+            scale *= 0.98
+        OUTPUT.write_bytes(data)
         browser.close()
 
-    pages = len(PdfReader(OUTPUT).pages)
-    print(f"Saved {OUTPUT} ({pages} page{'s' if pages != 1 else ''})")
-    if not fits or pages != 1:
-        print("Warning: could not fit cleanly on one page; trim some content.")
+    print(f"Saved {OUTPUT} at {scale:.0%} scale")
 
 
 if __name__ == "__main__":
