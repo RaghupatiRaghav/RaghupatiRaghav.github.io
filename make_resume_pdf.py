@@ -32,19 +32,19 @@ body, body > div, main, .container { max-width: none !important; width: auto !im
 main { display: flow-root; }
 main p { max-width: none !important; }
 li { white-space: nowrap; }
-main h1 { font-size: 1.7em !important; }
-main h2 { font-size: 1.1em !important; }
-main h2.company { font-size: 1em !important; }
-main ul, main .role { margin-block: .1em !important; }
-main li { margin: 0 !important; }
+
+/* Heading sizes come from the site's CSS. Gaps are about half the site's values. */
+main h2, main h2.company { color: #000 !important; line-height: 1.25 !important; }
+main h2 { margin-block: 1.1rem .25rem !important; }
+main h2.company { margin-block: .7rem .25rem !important; }
+main h2 + h2.company { margin-block-start: 0 !important; }
+main .role { margin-block: 0 !important; }
+main ul + .role { margin-block-start: .5rem !important; }
+main ul { margin-block: .25rem 0 !important; }
+main li { margin: 0 0 .12rem !important; }
 .role time { white-space: nowrap; }
 #pdf-contact { font-size: .78em; white-space: nowrap; text-align: center; margin: .3em 0 .6em; }
 a, a:hover { color: #000 !important; text-decoration: none !important; }
-main h2, main h2.company { color: #000 !important; }
-main h2 { margin-block: .9em .25em !important; }
-main h2.company { margin-block: .7em .1em !important; }
-main h2 + h2.company { margin-block-start: .2em !important; }
-main ul + .role { margin-block-start: .55em !important; }
 """
 
 
